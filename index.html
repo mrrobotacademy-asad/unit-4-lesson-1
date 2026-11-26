@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة كودجي - واجب الدرس الأول: أنواع الوسائط وخصائصها</title>
+    <style>
+        :root {
+            --bg-color: #0f0e17;
+            --card-bg: #161625;
+            --text-color: #fffffe;
+            --border-color: #2e2f42;
+            --accent-color: #6c5ce7;
+            --accent-glow: #a29bfe;
+            --success-color: #00b894;
+            --danger-color: #ff6b6b;
+            --warning-color: #fdcb6e;
+            --subtext-color: #a7a9be;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            padding-bottom: 50px;
+            line-height: 1.6;
+        }
+
+        .top-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: rgba(255,255,255,0.1);
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), var(--success-color));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .timer-box {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: rgba(22,22,37,0.9);
+            border: 1px solid var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--accent-glow);
+            z-index: 999;
+            backdrop-filter: blur(5px);
+            display: none;
+            box-shadow: 0 4px 15px rgba(108,92,231,0.2);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--accent-color);
+            color: #fff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: none;
+            z-index: 999;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(108,92,231,0.4);
+            transition: transform 0.2s;
+        }
+        .scroll-top:hover { transform: scale(1.1); }
+
+        .copy-success {
+            position: fixed;
+            top: 20px;
+            right: 50%;
+            transform: translateX(50%);
+            background: var(--success-color);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 5px 20px rgba(0,184,148,0.4);
+        }
+        .copy-success.show { display: block; animation: fadeInOut 4s ease forwards; }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translate(50%, -20px); }
+            15% { opacity: 1; transform: translate(50%, 0); }
+            85% { opacity: 1; transform: translate(50%, 0); }
+            100% { opacity: 0; transform: translate(50%, -20px); }
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(108,92,231,0.15) 0%, rgba(15,14,23,0) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 30px 20px;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img, .instructor-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-color);
+            object-fit: cover;
+            background: var(--card-bg);
+        }
+
+        .brand-text h1 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .brand-text p {
+            color: var(--accent-glow);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge-ib {
+            background: rgba(108,92,231,0.2);
+            color: var(--accent-glow);
+            border: 1px solid var(--accent-color);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .tab-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: var(--card-bg);
+            padding: 8px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .tab-nav-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 18px;
+            background: transparent;
+            border: none;
+            color: var(--subtext-color);
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .tab-nav-btn:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .tab-nav-btn.active {
+            background: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(108,92,231,0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .info-block {
+            background: rgba(108,92,231,0.1);
+            border-right: 4px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        .info-block.warning {
+            background: rgba(253,203,110,0.1);
+            border-right-color: var(--warning-color);
+        }
+        .info-block.success {
+            background: rgba(0,184,148,0.1);
+            border-right-color: var(--success-color);
+        }
+
+        .btn {
+            background: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108,92,231,0.4);
+        }
+        .btn-secondary {
+            background: var(--border-color);
+            color: var(--text-color);
+        }
+        .btn-secondary:hover {
+            background: #3e3f58;
+            box-shadow: none;
+        }
+        .btn-success { background: var(--success-color); }
+        .btn-success:hover { box-shadow: 0 5px 15px rgba(0,184,148,0.4); }
+        .btn-warning { background: var(--warning-color); color: #0f0e17; }
+        .btn-sm { padding: 6px 14px; font-size: 0.85rem; border-radius: 8px; }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #fff;
+            font-size: 1.1rem;
+            padding: 16px 30px;
+            width: 100%;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+        }
+        .btn-copy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+        }
+
+        .whatsapp-hint {
+            background: rgba(37,211,102,0.1);
+            border: 1px solid rgba(37,211,102,0.3);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #25D366;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.98rem;
+        }
+
+        .option-item:hover {
+            border-color: var(--accent-color);
+            background: rgba(108,92,231,0.05);
+        }
+
+        .option-item.correct {
+            border-color: var(--success-color);
+            background: rgba(0,184,148,0.15);
+            color: #fff;
+        }
+
+        .option-item.wrong {
+            border-color: var(--danger-color);
+            background: rgba(255,107,107,0.15);
+            color: #fff;
+        }
+
+        .option-item input[type="radio"] {
+            accent-color: var(--accent-color);
+            width: 18px;
+            height: 18px;
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .feedback-msg {
+            margin-top: 15px;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .feedback-msg.correct { background: rgba(0,184,148,0.2); color: var(--success-color); }
+        .feedback-msg.wrong { background: rgba(255,107,107,0.2); color: var(--danger-color); }
+
+        .mode-selector-box {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn-big {
+            flex: 1;
+            min-width: 220px;
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .mode-btn-big:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .mode-btn-big.active {
+            border-color: var(--accent-color);
+            background: rgba(108,92,231,0.12);
+            box-shadow: 0 5px 20px rgba(108,92,231,0.2);
+        }
+
+        .mode-btn-big .icon-big {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .mode-btn-big .desc {
+            font-size: 0.82rem;
+            color: var(--subtext-color);
+            margin-top: 5px;
+        }
+
+        .mode-content { display: none; }
+        .mode-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+        .essay-questions-list {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .essay-question-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+            font-size: 0.95rem;
+        }
+        .essay-question-item:last-child { border-bottom: none; }
+        .essay-question-item .num { font-weight: 800; color: var(--accent-glow); margin-left: 8px; }
+
+        .essay-each-item {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+        .essay-each-item.answered { border-color: var(--success-color); }
+        .essay-each-header { font-weight: 700; margin-bottom: 10px; color: #fff; }
+        .essay-each-num { color: var(--accent-glow); margin-left: 6px; }
+
+        .essay-each-item textarea {
+            width: 100%;
+            min-height: 100px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            resize: vertical;
+        }
+        .essay-each-item textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--accent-color);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            background: rgba(108,92,231,0.03);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        .upload-zone:hover, .upload-zone.dragover {
+            background: rgba(108,92,231,0.1);
+            border-color: var(--accent-glow);
+        }
+        .upload-zone .icon { font-size: 3rem; display: block; margin-bottom: 10px; }
+        .upload-zone input[type="file"] { display: none; }
+
+        .paper-images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .paper-image-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px;
+            position: relative;
+        }
+
+        .paper-image-card .remove-btn {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger-color);
+            color: #fff;
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            line-height: 1;
+            box-shadow: 0 3px 10px rgba(255,107,107,0.4);
+        }
+
+        .paper-image-card .img-wrapper {
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .paper-image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .paper-image-card .img-info {
+            font-size: 0.75rem;
+            color: var(--subtext-color);
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .paper-image-card .img-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .paper-status {
+            margin-top: 15px;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .paper-status.show { display: block; }
+        .paper-status.loading { background: rgba(253,203,110,0.15); color: var(--warning-color); border: 1px solid rgba(253,203,110,0.3); }
+        .paper-status.success { background: rgba(0,184,148,0.15); color: var(--success-color); border: 1px solid rgba(0,184,148,0.3); }
+        .paper-status.error { background: rgba(255,107,107,0.15); color: var(--danger-color); border: 1px solid rgba(255,107,107,0.3); }
+
+        .paper-text-result {
+            margin-top: 20px;
+            display: none;
+        }
+        .paper-text-result.show { display: block; }
+
+        .paper-text-result textarea {
+            width: 100%;
+            min-height: 180px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-top: 10px;
+            resize: vertical;
+        }
+
+        .api-key-mini {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .api-key-mini label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: var(--accent-glow); }
+        .api-key-mini input {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.85rem;
+        }
+        .api-key-mini .hint { font-size: 0.75rem; color: var(--subtext-color); margin-top: 5px; }
+
+        .report-details { margin-top: 20px; }
+        .q-item {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .q-num {
+            font-weight: 800;
+            color: var(--accent-glow);
+            margin-bottom: 5px;
+        }
+        .correct-ans { color: var(--success-color); font-weight: 700; }
+        .wrong-ans { color: var(--danger-color); font-weight: 700; }
+        .user-ans { color: var(--warning-color); font-weight: 600; white-space: pre-wrap; }
+
+        .certificate-box {
+            border: 3px dashed var(--accent-color);
+            background: rgba(108,92,231,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .certificate-box h2 {
+            justify-content: center;
+            border: none;
+            color: var(--warning-color);
+            font-size: 1.8rem;
+        }
+        .certificate-box .student-name {
+            font-size: 1.5rem;
+            color: #fff;
+            font-weight: 800;
+            margin: 15px 0;
+            text-decoration: underline;
+        }
+        .certificate-box .cert-score {
+            font-size: 1.2rem;
+            color: var(--success-color);
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .badge-accent {
+            background: var(--accent-color);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .spinner-sm {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(253,203,110,0.3);
+            border-top-color: var(--warning-color);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width:768px) {
+            .header-content { flex-direction:column; gap:10px; }
+            .brand-text h1 { font-size:1.3rem; }
+            .logo-img, .instructor-img { width:60px; height:60px; }
+            .card { padding:15px; }
+            .timer-box { top:50px; left:10px; padding:5px 12px; font-size:0.75rem; }
+            .tab-nav .tab-nav-btn { min-width:60px; padding:8px 12px; font-size:0.8rem; }
+            .nav-controls .btn { padding:8px 15px; font-size:0.85rem; }
+            .question-text { font-size:1rem; }
+            .btn-copy { font-size:0.95rem; padding:14px 20px; }
+            .mode-selector-box { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="timer-box" id="timer-box">⏱️ <span id="timer-display">90:00</span></div>
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="copy-success" id="copy-success">✅ تم نسخ التقرير إلى الحافظة!</div>
+
+<header>
+    <div class="header-content">
+        <div class="logo-section">
+            <img src="logo1.png" alt="لوجو كودجي" class="logo-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🧠%3C/text%3E%3C/svg%3E'">
+            <div class="brand-text">
+                <h1>🧠 منصة كودجي - مهندس: اندرو مجدي</h1>
+                <p>واجب الدرس الأول: أنواع الوسائط وخصائصها (الوحدة الرابعة)</p>
+            </div>
+            <img src="logo2.png" alt="المهندس أندرو" class="instructor-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E👨‍🏫%3C/text%3E%3C/svg%3E'">
+        </div>
+        <div class="header-badges">
+            <span class="badge-ib">🌐 الوحدة الرابعة</span>
+            <span class="badge-ib">💻 الدرس الأول</span>
+            <span class="badge-ib">🇪🇬 مصر</span>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="tab-nav" id="main-tabs">
+        <button class="tab-nav-btn" data-tab="instructions" onclick="switchMainTab('instructions')">📖 تعليمات</button>
+        <button class="tab-nav-btn active" data-tab="mcq" onclick="switchMainTab('mcq')">📝 الاختياري</button>
+        <button class="tab-nav-btn" data-tab="essay" onclick="switchMainTab('essay')">✍️ المقالي</button>
+        <button class="tab-nav-btn" data-tab="result" onclick="switchMainTab('result')">🏆 النتيجة</button>
+    </div>
+
+    <!-- تبويب التعليمات -->
+    <div class="tab-content" id="tab-instructions">
+        <section class="card">
+            <h2>📖 تعليمات الواجب</h2>
+            <div class="info-block warning">
+                <p style="font-size:1.05rem;line-height:2;">
+                    <strong>📌 مكونات الواجب:</strong><br>
+                    • <strong>20 سؤال اختياري</strong> — حل إلكتروني تفاعلي متزامن على أساليب وخصائص الوسائط الإعلامية<br>
+                    • <strong>10 أسئلة مقالية</strong> (تغطي الاتصال أحادي وثنائي الاتجاه، قيود ونقاط قوة المواقع، واستراتيجيات دمج الوسائط) — تختار طريقة الحل:<br>
+                    &nbsp;&nbsp;&nbsp;💻 <strong>حل إلكتروني:</strong> لكل سؤال مربع إجابة خاص به<br>
+                    &nbsp;&nbsp;&nbsp;📷 <strong>حل ورقي:</strong> تصوّر ورقتك (<strong>حتى 3 صور</strong>)، وترفعها لتحويلها لنص ذكي بواسطة AI<br><br>
+
+                    <strong>📝 تعليمات الاختياري:</strong><br>
+                    1. اكتب اسمك الثلاثي في تبويب "الاختياري".<br>
+                    2. اختر الإجابة الصحيحة لكل سؤال ثم اضغط "تحقق" لمعرفة الإجابة الصحيحة وتفاصيلها.<br><br>
+
+                    <strong>✍️ تعليمات المقالي:</strong><br>
+                    1. يمكنك قراءة كافة الأسئلة العشرة معاً للتحضير.<br>
+                    2. اختر <strong>حل إلكتروني</strong> أو <strong>حل ورقي</strong> عبر تصوير الورقة.<br><br>
+
+                    <strong>🏆 التقرير النهائي:</strong><br>
+                    يجمع إجاباتك كاملة جاهزة للنسخ والإرسال لمهندس أندرو عبر الواتساب.
+                </p>
+            </div>
+            <button class="btn" style="width:100%;padding:14px;margin-top:10px;" onclick="switchMainTab('mcq')">🚀 ابدأ الواجب الآن</button>
+        </section>
+    </div>
+
+    <!-- تبويب الاختياري -->
+    <div class="tab-content active" id="tab-mcq">
+        <section class="card" id="mcq-setup">
+            <h2>📝 الجزء الأول: 20 سؤال اختياري (أنواع الوسائط وخصائصها)</h2>
+            <p style="color:#a7a9be;">حل إلكتروني — اختر الإجابة الصحيحة لكل سؤال</p>
+            <div style="margin:15px 0;">
+                <label style="display:block;margin-bottom:6px;font-weight:700;">👤 اسمك الثلاثي:</label>
+                <input type="text" id="student-name-input" placeholder="اكتب اسمك هنا..." style="width:100%;padding:12px;background:var(--bg-color);border:1px solid var(--border-color);border-radius:8px;color:#fff;font-size:1rem;">
+            </div>
+            <button class="btn" style="width:100%;padding:14px;" onclick="startMcq()">🚀 ابدأ الاختياري</button>
+        </section>
+
+        <section class="card" id="mcq-container" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <h2 id="mcq-title" style="color:#fffffe;">السؤال 1</h2>
+                <span class="badge-accent" id="mcq-progress">1 من 20</span>
+            </div>
+            <div id="mcq-area"></div>
+            <div id="mcq-feedback"></div>
+            <div class="nav-controls">
+                <button class="btn btn-secondary" id="prev-mcq" onclick="navigateMcq(-1)">السابق</button>
+                <button class="btn" style="background:var(--accent-color);" onclick="checkMcq()">🔍 تحقق</button>
+                <button class="btn btn-secondary" id="next-mcq" onclick="navigateMcq(1)">التالي</button>
+            </div>
+            <button class="btn btn-success" style="width:100%;margin-top:20px;padding:14px;" onclick="finishMcq()">✔ إنهاء الاختياري والانتقال للمقالي</button>
+        </section>
+    </div>
+
+    <!-- تبويب المقالي -->
+    <div class="tab-content" id="tab-essay">
+        <section class="card" id="essay-container" style="display:none;">
+            <h2>✍️ الجزء الثاني: 10 أسئلة مقالية (تحليل واستراتيجيات الوسائط الرقمية)</h2>
+
+            <div class="essay-questions-list">
+                <h3>📋 الأسئلة (اقرأها كلها قبل الحل):</h3>
+                <div id="essay-questions-display"></div>
+            </div>
+
+            <div class="info-block">
+                <strong style="color:#fff;">🎯 اختر طريقة الحل (لكل الأسئلة معًا):</strong>
+            </div>
+
+            <div class="mode-selector-box">
+                <button class="mode-btn-big active" data-mode="electronic" onclick="selectEssayMode('electronic')">
+                    <span class="icon-big">💻</span>
+                    حل إلكتروني
+                    <div class="desc">لكل سؤال مربع خاص به</div>
+                </button>
+                <button class="mode-btn-big" data-mode="paper" onclick="selectEssayMode('paper')">
+                    <span class="icon-big">📷</span>
+                    حل ورقي
+                    <div class="desc">صوّر ورقتك (حتى 3 صور) وارفعها</div>
+                </button>
+            </div>
+
+            <!-- محتوى الحل الإلكتروني -->
+            <div class="mode-content active" id="mode-electronic">
+                <div class="info-block success">
+                    💡 اكتب إجابة كل سؤال في المربع المخصص له
+                </div>
+                <div id="essay-electronic-items"></div>
+            </div>
+
+            <!-- محتوى الحل الورقي -->
+            <div class="mode-content" id="mode-paper">
+                <div class="api-key-mini">
+                    <label>🔑 مفتاح Gemini (للتحويل من صورة لنص):</label>
+                    <input type="password" id="api-key-input" placeholder="AQ.Ab8RN6... الصق مفتاحك هنا" autocomplete="off">
+                    <div class="hint">
+                        💡 مش عندك مفتاح؟ اطلبه مجانًا من <a href="https://aistudio.google.com/api-keys" target="_blank" style="color:var(--accent-glow);">Google AI Studio</a>
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                        <button class="btn btn-success btn-sm" onclick="saveApiKey()">💾 حفظ المفتاح</button>
+                        <a href="https://aistudio.google.com/api-keys" target="_blank" class="btn btn-warning btn-sm" style="text-decoration:none;">🔑 فتح AI Studio</a>
+                        <button class="btn btn-secondary btn-sm" onclick="clearApiKey()">🗑️ حذف</button>
+                    </div>
+                </div>
+
+                <div class="upload-zone" id="upload-zone" onclick="document.getElementById('paper-file-input').click()">
+                    <span class="icon">📤</span>
+                    <h4>اضغط لرفع صور إجابتك الورقية (حتى 3 صور)</h4>
+                    <p>حل كل الأسئلة في ورقة، صوّرها، وارفعها</p>
+                    <p style="font-size:0.75rem;color:#6a6a8a;">PNG · JPG · JPEG — بحد أقصى 10 ميجابايت للصورة</p>
+                    <input type="file" id="paper-file-input" accept="image/*" multiple onchange="handlePaperFiles(event)">
+                </div>
+
+                <div class="paper-images-grid" id="paper-images-grid"></div>
+
+                <div id="paper-convert-area" style="display:none;margin-top:15px;">
+                    <button class="btn btn-warning" id="paper-convert-btn" style="width:100%;padding:14px;font-size:1.05rem;" onclick="convertPaperImages()">
+                        🚀 تحويل الصور إلى نص
+                    </button>
+                </div>
+
+                <div class="paper-status" id="paper-status"></div>
+
+                <div class="paper-text-result" id="paper-text-result">
+                    <strong>✅ النص المستخرج (راجع وعدّل ثم أضف أرقام الأسئلة):</strong>
+                    <textarea id="paper-extracted-text" placeholder="النص المستخرج من الصور..." oninput="savePaperExtractedText(this.value)"></textarea>
+                </div>
+            </div>
+
+            <button class="btn btn-success" style="width:100%;margin-top:25px;padding:14px;font-size:1.05rem;" onclick="finishEssay()">✔ إنهاء الواجب وعرض النتيجة</button>
+        </section>
+    </div>
+
+    <!-- تبويب النتيجة -->
+    <div class="tab-content" id="tab-result">
+        <section class="card" id="result-container" style="display:none;">
+            <h2>🎉 نتيجة الواجب</h2>
+            <p id="score-summary" style="color:#a7a9be;font-size:1.1rem;line-height:2;"></p>
+            <div id="report-details-container" class="report-details"></div>
+            <div class="certificate-box" id="certificate">
+                <h2>📜 شهادة إتمام</h2>
+                <p>تشهد منصة كودجي بأن الطالب/الطالبة:</p>
+                <div class="student-name" id="cert-name">—</div>
+                <p>قد أتم بنجاح واجب <b>الدرس الأول: أنواع الوسائط وخصائصها (الوحدة الرابعة)</b></p>
+                <p class="cert-score" id="cert-score">🌟 النتيجة: 0%</p>
+                <div style="margin-top:25px;font-size:0.85rem;color:#8892b0;">📅 تم التقييم آلياً بواسطة منصة كودجي 🤖</div>
+            </div>
+
+            <div style="margin-top:25px;">
+                <button class="btn btn-copy" onclick="copyReportToClipboard()">
+                    📋 انسخ التقرير وارسله عبر الواتساب لمهندس أندرو 01285529570
+                </button>
+                <div class="whatsapp-hint">
+                    <span>💡</span>
+                    بعد الضغط على الزر، اذهب إلى واتساب وألصق التقرير (Paste) وأرسله للمهندس أندرو
+                </div>
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px;">
+                <button class="btn btn-secondary" onclick="location.reload()">🔄 إعادة الواجب</button>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // بيانات أسئلة الاختياري (20 سؤال) - الدرس الأول الوحدة الرابعة
+    // ============================================================
+    const mcqQuestions = [
+        { q: "ما الوسيلة الإعلامية المطبوعة التي تتيح قراءة النصوص والصور دون حاجة للإنترنت وتعمل في اتجاه واحد؟",
+          opts: ["الراديو", "الصحيفة المطبوعة", "الموقع الإلكتروني", "التلفزيون"], ans: 1 },
+        { q: "أي من الوسائط التالية تُعد وسيلة مرئية ومسموعة تعتمد على بث الفيديو والصوت وتعمل عادةً في اتجاه واحد؟",
+          opts: ["الصحيفة", "التلفزيون", "البريد الإلكتروني", "التدوين الصوتي"], ans: 1 },
+        { q: "تمتاز وسائل التواصل الاجتماعي عن الوسائط التقليدية بقدرتها الفائقة على تحقيق:",
+          opts: ["الاتصال أحادي الاتجاه فقط", "النشر المحدود جداً", "الانتشار السريع والتناقل الشفهي والمشاركة الفعالة", "إلغاء الحاجة للإنترنت"], ans: 2 },
+        { q: "عندما ترغب مؤسسة في إتاحة كمية كبيرة من المعلومات التفصيلية وتنظيمها في أقسام يسهل الرجوع إليها في أي وقت، فإن الوسيلة الأنسب هي:",
+          opts: ["التلفزيون", "إعلانات الراديو", "الموقع الإلكتروني", "الرسائل القصيرة"], ans: 2 },
+        { q: "أي مما يلي يُعد من القيود الرئيسية لاستخدام المواقع الإلكترونية مقارنة بالوسائط التقليدية كالراديو والتلفزيون؟",
+          opts: ["عدم القدرة على عرض الصور", "الحاجة لاتصال بالشبكة ومبادرة من المستخدم للوصول للمحتوى", "صعوبة تحديث المحتوى", "انعدام التفاعلية"], ans: 1 },
+        { q: "الاتصال الذي ينقل المعلومات من المُرسِل إلى المُستقْبِل فقط دون إمكانية للرد المباشر يُعرف بـ:",
+          opts: ["الاتصال ثنائي الاتجاه", "الاتصال أحادي الاتجاه", "الاتصال التفاعلي", "الاتصال المباشر الفردي"], ans: 1 },
+        { q: "أي الوسائط التالية تُعد مثالاً رئيسياً على وسائل الاتصال ثنائي الاتجاه التفاعلي؟",
+          opts: ["الصحف المطبوعة", "التلفزيون", "المواقع الإلكترونية ووسائل التواصل الاجتماعي", "إذاعة الراديو"], ans: 2 },
+        { q: "ما الوسيلة الأكثر ملاءمة لإرسال رسائل ترويجية أو معلومات خاصة ومباشرة لأفراد أو عملاء محددين؟",
+          opts: ["التلفزيون", "الصحف المطبوعة", "البريد الإلكتروني أو الرسائل المباشرة", "إعلانات الراديو"], ans: 2 },
+        { q: "تستخدم المؤسسات التلفزيون عند إطلاق خدمة جديدة بشكل أساسي لتحقيق هدف:",
+          opts: ["تقديم أدلة فنية تفصيلية", "الوصول لانتشار واسع وجذب انتباه الجمهور بسرعة", "جمع إجابات الاستبيانات", "التناقل الشفهي الفردي"], ans: 1 },
+        { q: "يهدف استخدام المواقع الإلكترونية ضمن مزيج الوسائط الإعلامية للحملات الترويجية إلى:",
+          opts: ["الاعتماد على التناقل الشفهي فقط", "توفير العمق والمعلومات التفصيلية المنظمة", "بث الإعلانات الصوتية القصيرة فقط", "إلغاء وسائل التواصل"], ans: 1 },
+        { q: "دور وسائل التواصل الاجتماعي في نجاح الحملات الإعلامية يكمن في:",
+          opts: ["حجب تعليقات الجمهور", "تشجيع التناقل الشفهي والمشاركة الفعالة بين المستخدمين", "تقليل عدد المتابعين", "منع تحديث المعلومات"], ans: 1 },
+        { q: "أي الوسائط التالية يُسمع منها الصوت فقط ويعتمد عليها السائقون والمستمعون أثناء التنقل دون الحاجة للشاشة؟",
+          opts: ["الصحف", "الراديو", "المواقع الإلكترونية", "التلفزيون"], ans: 1 },
+        { q: "التحديث المستمر والفوري للمعلومات والبيانات يُعد خاصية رئيسية تميز:",
+          opts: ["الصحف المطبوعة", "المواقع الإلكترونية والمنصات الرقمية", "المجلات المطبوعة", "التلفزيون التقليدي"], ans: 1 },
+        { q: "العيب الأساسي في الاعتماد على التلفزيون وحده للترويج لمنتج معقد هو:",
+          opts: ["عدم وصوله للجمهور", "ضيق الوقت وعدم القدرة على تقديم معلومات تفصيلية متعمقة", "جودة الصوت المرتفعة", "التكلفة المنخفضة"], ans: 1 },
+        { q: "مفهوم 'المبادرة من المستخدم' كأحد قيود المواقع الإلكترونية يعني:",
+          opts: ["أن الموقع يفتح تلقائياً لدى جميع الناس", "أن المستخدم يجب أن يبحث عن الموقع ويدخله بنفسه ليصل للمعلومات", "أن الموقع لا يعمل إلا في التلفزيون", "أن البيانات تتحدث بدون إنترنت"], ans: 1 },
+        { q: "الجمع بين عدة وسائط إعلامية (مثل التلفزيون والموقع وشبكات التواصل) يُعرف بـ:",
+          opts: ["تشديد الاتصال", "استراتيجية دمج الوسائط المكملة", "الاتصال الأحادي المحض", "التخزين المؤقت"], ans: 1 },
+        { q: "توفير نماذج التعليقات واستطلاعات الرأي في المواقع الإلكترونية يُعد تطبيقا لـ:",
+          opts: ["الاتصال أحادي الاتجاه", "الاتصال ثنائي الاتجاه التفاعلي", "النشر المطبوع", "التشفير المتماثل"], ans: 1 },
+        { q: "عند مقارنة الصحيفة المطبوعة بالموقع الإلكتروني، تتميز الصحيفة المطبوعة بـ:",
+          opts: ["التحديث اللحظي للمحتوى", "التفاعلية وإمكانية التعليق", "قراءة المحتوى ماديّاً بدون حاجة لاتصال بالإنترنت", "احتواؤها على مقاطع فيديو مدمجة"], ans: 2 },
+        { q: "السبب في أن التلفزيون وسيلة أحادية الاتجاه هو:",
+          opts: ["أنه يعمل بالكهرباء", "أنه ينقل المحتوى من المحطة للمشاهد دون إمكانية استجابة فورية عبر نفس القناة", "أنه يعرض صوراً ملونة", "أنه يحتاج إلى بدالة هاتف"], ans: 1 },
+        { q: "لإيصال مواصفات جهاز كمبيوتر جديد بالتفصيل مع إمكانية تحديث الأسعار والمواصفات دورياً، الخيار الأفضل للمطور هو:",
+          opts: ["إعلان راديو لمدة 10 ثوانٍ", "موقع إلكتروني مخصص للمنتج", "ملصق مطبوع في الشارع", "مكالمة مسجلة"], ans: 1 }
+    ];
+
+    // ============================================================
+    // بيانات أسئلة المقالي (10 أسئلة) - الدرس الأول الوحدة الرابعة
+    // ============================================================
+    const essayQuestions = [
+        { q: "اشرف الفرق بين الاتصال أحادي الاتجاه والاتصال ثنائي الاتجاه مع ذكر مثال لكل منهما من وسائل الإعلام." },
+        { q: "اذكر ثلاثة من أهم نقاط القوة التي تميز المواقع الإلكترونية كوسيلة لنقل المعلومات مقارنة بالوسائط التقليدية." },
+        { q: "ناقش اثنين من القيود والتحديات المتعلقة باستخدام المواقع الإلكترونية في التوصيل الإعلامي." },
+        { q: "علل: لماذا قد تستخدم مؤسسة ما موقعاً إلكترونياً وتلفزيوناً ووسائل تواصل اجتماعي معاً بدلاً من وسيلة واحدة فقط للترويج لخدمة جديدة؟" },
+        { q: "قارن بين التلفزيون والصحيفة المطبوعة والموقع الإلكتروني من حيث: (أ) نوع المحتوى المنقول، (ب) إمكانية التحديث، (ج) التفاعلية." },
+        { q: "ما المقصود بـ 'التناقل الشفهي الرقمي'، وكيف تساهم وسائل التواصل الاجتماعي في تعزيزه للحملات التسويقية؟" },
+        { q: "بصفتك مهندس تقني، كيف تختار الوسيلة المناسبة لنقل البيانات بناءً على طبيعة الجمهور والغرض من الرسالة؟ أعطِ مثالين مختلفين." },
+        { q: "وضح كيف تتكامل الوسائط المختلفة (تلفزيون، موقع، شبكات تواصل) في تشكيل رحلة المستخدم عند الإعلان عن منتج تقني جديد." },
+        { q: "اشرح مفهوم 'المبادرة من المستخدم (User Initiative)' في المواقع الإلكترونية، وكيف يمكن للمؤسسات التغلب على هذا القيد؟" },
+        { q: "قدم مقترحاً لشخصية أو مؤسسة ترغب في إطلاق تطبيق مجتمعي: ما الوسائط التي توصي بها وكيف توزع المهام الإعلامية عليها؟" }
+    ];
+
+    // ============================================================
+    // متغيرات الحالة
+    // ============================================================
+    let studentName = '';
+    let currentMcqIndex = 0;
+    let mcqAnswers = new Array(mcqQuestions.length).fill(null);
+    let essayMode = 'electronic';
+    let essayElectronicAnswers = new Array(essayQuestions.length).fill('');
+    let essayPaperText = '';
+    let paperImages = [];
+    let mcqFinished = false;
+    let essayFinished = false;
+    let mcqTimer = null;
+    let timeLeft = 5400;
+
+    // ============================================================
+    // إدارة المفتاح
+    // ============================================================
+    const API_KEY_STORAGE = 'kodgy_gemini_api_key_v7';
+    const FALLBACK_MODELS = ['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-1.5-flash'];
+
+    function loadApiKey() {
+        const saved = localStorage.getItem(API_KEY_STORAGE);
+        if (saved && document.getElementById('api-key-input')) {
+            document.getElementById('api-key-input').value = saved;
+        }
+    }
+
+    function saveApiKey() {
+        const key = document.getElementById('api-key-input').value.trim();
+        if (!key) { alert('⚠️ اكتب المفتاح الأول'); return; }
+        localStorage.setItem(API_KEY_STORAGE, key);
+        alert('✅ تم حفظ المفتاح في متصفحك');
+    }
+
+    function clearApiKey() {
+        localStorage.removeItem(API_KEY_STORAGE);
+        document.getElementById('api-key-input').value = '';
+        alert('🗑️ تم حذف المفتاح');
+    }
+
+    function getApiKey() {
+        return localStorage.getItem(API_KEY_STORAGE) || (document.getElementById('api-key-input')?.value.trim() || '');
+    }
+
+    // ============================================================
+    // التنقل بين التبويبات
+    // ============================================================
+    function switchMainTab(tab) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.getElementById('tab-' + tab).classList.add('active');
+        document.querySelectorAll('.tab-nav-btn').forEach(el => el.classList.remove('active'));
+        document.querySelector(`.tab-nav-btn[data-tab="${tab}"]`).classList.add('active');
+    }
+
+    function updateProgress() {
+        const total = mcqQuestions.length + essayQuestions.length;
+        let done = 0;
+        mcqQuestions.forEach((q, idx) => { if (mcqAnswers[idx] !== null) done++; });
+        if (essayMode === 'electronic') {
+            essayElectronicAnswers.forEach(a => { if ((a || '').trim().length >= 5) done++; });
+        } else {
+            if (essayPaperText.trim().length >= 20) done += essayQuestions.length;
+        }
+        const pct = Math.min(100, (done / total) * 100);
+        document.getElementById('progress-fill').style.width = pct + '%';
+    }
+
+    // ============================================================
+    // الاختياري
+    // ============================================================
+    function startMcq() {
+        const nameInput = document.getElementById('student-name-input');
+        if (!nameInput || !nameInput.value.trim()) {
+            alert('⚠️ برجاء إدخال اسمك الثلاثي لتبدأ');
+            return;
+        }
+        studentName = nameInput.value.trim();
+        document.getElementById('mcq-setup').style.display = 'none';
+        document.getElementById('mcq-container').style.display = 'block';
+        document.getElementById('timer-box').style.display = 'block';
+
+        if (mcqTimer) clearInterval(mcqTimer);
+        timeLeft = 5400;
+        mcqTimer = setInterval(function() {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer-display').textContent =
+                (mins < 10 ? '0' + mins : mins) + ':' + (secs < 10 ? '0' + secs : secs);
+            if (timeLeft <= 0) {
+                clearInterval(mcqTimer);
+                alert('⏰ انتهى الوقت! سيتم الانتقال للمقالي.');
+                finishMcq();
+            }
+        }, 1000);
+
+        loadMcqQuestion(0);
+    }
+
+    function loadMcqQuestion(index) {
+        currentMcqIndex = index;
+        const q = mcqQuestions[index];
+        if (!q) return;
+        document.getElementById('mcq-title').textContent = `السؤال ${index + 1} من ${mcqQuestions.length}`;
+        document.getElementById('mcq-progress').textContent = `${index + 1} من ${mcqQuestions.length}`;
+
+        const area = document.getElementById('mcq-area');
+        let html = `<div class="question-text">${q.q}</div>`;
+        html += `<ul class="options-list">`;
+        q.opts.forEach((opt, oi) => {
+            const checked = mcqAnswers[index] === oi ? 'checked' : '';
+            html += `
+                <li class="option-item" onclick="selectMcqOption(${index}, ${oi})" id="mcq-opt-${index}-${oi}">
+                    <input type="radio" name="mcq-${index}" id="mcq-radio-${index}-${oi}" value="${oi}" ${checked}>
+                    <label for="mcq-radio-${index}-${oi}" style="cursor:pointer;width:100%;display:block;">${opt}</label>
+                </li>
+            `;
+        });
+        html += `</ul>`;
+        area.innerHTML = html;
+        document.getElementById('mcq-feedback').innerHTML = '';
+        document.getElementById('prev-mcq').disabled = (index === 0);
+        document.getElementById('next-mcq').disabled = (index === mcqQuestions.length - 1);
+        updateProgress();
+    }
+
+    function selectMcqOption(qIndex, optIdx) {
+        mcqAnswers[qIndex] = optIdx;
+        document.querySelectorAll(`#mcq-area .option-item`).forEach(item => {
+            item.classList.remove('correct', 'wrong');
+        });
+        document.getElementById('mcq-feedback').innerHTML = '';
+        updateProgress();
+    }
+
+    function checkMcq() {
+        const q = mcqQuestions[currentMcqIndex];
+        const selected = mcqAnswers[currentMcqIndex];
+        const fb = document.getElementById('mcq-feedback');
+        if (selected === null || selected === undefined) {
+            fb.innerHTML = `<div class="feedback-msg wrong">⚠️ لم تختر إجابة بعد.</div>`;
+            return;
+        }
+        const correct = q.ans === selected;
+        document.querySelectorAll('#mcq-area .option-item').forEach((item, idx) => {
+            item.classList.remove('correct', 'wrong');
+            if (idx === q.ans) item.classList.add('correct');
+            else if (idx === selected && !correct) item.classList.add('wrong');
+        });
+        if (correct) {
+            fb.innerHTML = `<div class="feedback-msg correct">🎉 إجابة صحيحة! أحسنت.</div>`;
+        } else {
+            fb.innerHTML = `<div class="feedback-msg wrong">❌ إجابة خاطئة. الإجابة الصحيحة هي: ${q.opts[q.ans]}</div>`;
+        }
+    }
+
+    function navigateMcq(delta) {
+        const newIdx = currentMcqIndex + delta;
+        if (newIdx >= 0 && newIdx < mcqQuestions.length) {
+            loadMcqQuestion(newIdx);
+        }
+    }
+
+    function finishMcq() {
+        mcqFinished = true;
+        clearInterval(mcqTimer);
+        document.getElementById('timer-box').style.display = 'none';
+        document.getElementById('essay-container').style.display = 'block';
+        renderEssayQuestions();
+        renderElectronicItems();
+        switchMainTab('essay');
+    }
+
+    // ============================================================
+    // المقالي
+    // ============================================================
+    function renderEssayQuestions() {
+        const display = document.getElementById('essay-questions-display');
+        let html = '';
+        essayQuestions.forEach((q, idx) => {
+            html += `
+                <div class="essay-question-item">
+                    <span class="num">س${idx + 1}:</span>${q.q}
+                </div>
+            `;
+        });
+        display.innerHTML = html;
+        updateProgress();
+    }
+
+    function renderElectronicItems() {
+        const container = document.getElementById('essay-electronic-items');
+        let html = '';
+        essayQuestions.forEach((q, idx) => {
+            const answer = essayElectronicAnswers[idx] || '';
+            const isAnswered = answer.trim().length >= 5;
+            html += `
+                <div class="essay-each-item ${isAnswered ? 'answered' : ''}" id="essay-item-${idx}">
+                    <div class="essay-each-header">
+                        <span class="essay-each-num">س${idx + 1}</span>
+                        <span class="essay-each-text">${q.q}</span>
+                    </div>
+                    <textarea id="essay-answer-${idx}" placeholder="اكتب إجابتك للسؤال ${idx + 1} هنا..." oninput="updateElectronicAnswer(${idx}, this.value)">${answer}</textarea>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function updateElectronicAnswer(idx, value) {
+        essayElectronicAnswers[idx] = value;
+        const item = document.getElementById(`essay-item-${idx}`);
+        if (item) {
+            item.classList.toggle('answered', (value || '').trim().length >= 5);
+        }
+        updateProgress();
+    }
+
+    function selectEssayMode(mode) {
+        essayMode = mode;
+        document.querySelectorAll('.mode-btn-big').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.mode === mode);
+        });
+        document.getElementById('mode-electronic').classList.toggle('active', mode === 'electronic');
+        document.getElementById('mode-paper').classList.toggle('active', mode === 'paper');
+        updateProgress();
+    }
+
+    function savePaperExtractedText(value) {
+        essayPaperText = value;
+        updateProgress();
+    }
+
+    // ============================================================
+    // رفع الصور (حتى 3 صور)
+    // ============================================================
+    function handlePaperFiles(event) {
+        const files = Array.from(event.target.files);
+        if (!files.length) return;
+
+        let added = 0;
+        let skipped = 0;
+
+        files.forEach(file => {
+            if (!file.type.startsWith('image/')) { skipped++; return; }
+            if (file.size > 10 * 1024 * 1024) { skipped++; return; }
+            if (paperImages.length >= 3) { skipped++; return; }
+
+            const id = 'img_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            const imgObj = { id, file, base64: null };
+            paperImages.push(imgObj);
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imgObj.base64 = e.target.result;
+                renderPaperImages();
+            };
+            reader.readAsDataURL(file);
+            added++;
+        });
+
+        if (skipped > 0) {
+            if (paperImages.length >= 3 && added === 0) {
+                alert('⚠️ الحد الأقصى 3 صور فقط');
+            } else {
+                alert(`⚠️ تم تخطي ${skipped} ملف (مش صورة أو أكبر من 10MB أو تجاوز الحد)`);
+            }
+        }
+        event.target.value = '';
+    }
+
+    function renderPaperImages() {
+        const grid = document.getElementById('paper-images-grid');
+        grid.innerHTML = paperImages.map(img => `
+            <div class="paper-image-card">
+                <button class="remove-btn" onclick="removePaperImage('${img.id}', event)" title="حذف">×</button>
+                <div class="img-wrapper">
+                    ${img.base64 ? `<img src="${img.base64}" alt="${img.file.name}">` : '<div style="color:#4a4a6a;font-size:2rem;">🖼️</div>'}
+                </div>
+                <div class="img-info">
+                    <div class="img-name" title="${img.file.name}">${img.file.name}</div>
+                    <div>${(img.file.size / 1024).toFixed(1)} KB</div>
+                </div>
+            </div>
+        `).join('');
+
+        document.getElementById('paper-convert-area').style.display = paperImages.length > 0 ? 'block' : 'none';
+        document.getElementById('paper-convert-btn').disabled = false;
+        updateProgress();
+    }
+
+    function removePaperImage(id, event) {
+        if (event) event.stopPropagation();
+        paperImages = paperImages.filter(img => img.id !== id);
+        if (paperImages.length === 0) {
+            essayPaperText = '';
+            document.getElementById('paper-extracted-text').value = '';
+            document.getElementById('paper-text-result').classList.remove('show');
+            document.getElementById('paper-status').classList.remove('show');
+        }
+        renderPaperImages();
+    }
+
+    // Drag & Drop
+    const uploadZone = document.getElementById('upload-zone');
+    if (uploadZone) {
+        ['dragenter', 'dragover'].forEach(evt => {
+            uploadZone.addEventListener(evt, e => {
+                e.preventDefault(); e.stopPropagation();
+                uploadZone.classList.add('dragover');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            uploadZone.addEventListener(evt, e => {
+                e.preventDefault(); e.stopPropagation();
+                uploadZone.classList.remove('dragover');
+            });
+        });
+        uploadZone.addEventListener('drop', e => {
+            const files = Array.from(e.dataTransfer.files);
+            if (files.length) {
+                handlePaperFiles({ target: { files: files } });
+            }
+        });
+    }
+
+    // ============================================================
+    // تحويل الصور إلى نص
+    // ============================================================
+    async function callGeminiAPI(apiKey, model, base64Data, mimeType) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                contents: [{
+                    parts: [
+                        { text: "استخرج كل النص العربي المكتوب بخط اليد في هذه الصورة. اكتب النص كما هو بدون أي إضافات أو تعليقات. حافظ على ترتيب الأسئلة والإجابات. لا تضف شرح أو مقدمات." },
+                        { inline_data: { mime_type: mimeType, data: base64Data } }
+                    ]
+                }],
+                generationConfig: { temperature: 0.1, maxOutputTokens: 8192 }
+            })
+        });
+
+        if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            const err = new Error(errData.error?.message || `HTTP ${response.status}`);
+            err.status = response.status;
+            throw err;
+        }
+        const data = await response.json();
+        return (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] ? data.candidates[0].content.parts[0].text : '').trim();
+    }
+
+    async function convertPaperImages() {
+        const apiKey = getApiKey();
+        if (!apiKey) {
+            alert('⚠️ للحل الورقي، محتاج مفتاح Gemini. الصقه في الخانة فوق.');
+            return;
+        }
+        if (paperImages.length === 0) {
+            alert('⚠️ ارفع صورة الأول');
+            return;
+        }
+
+        const statusBox = document.getElementById('paper-status');
+        const convertBtn = document.getElementById('paper-convert-btn');
+        convertBtn.disabled = true;
+        convertBtn.textContent = '⏳ جاري التحويل...';
+        statusBox.className = 'paper-status loading show';
+
+        let combinedText = '';
+        let successCount = 0;
+        let failCount = 0;
+
+        for (let i = 0; i < paperImages.length; i++) {
+            const img = paperImages[i];
+            statusBox.innerHTML = `⏳ جاري تحويل الصورة ${i + 1} من ${paperImages.length}... <span class="spinner-sm"></span>`;
+
+            const base64Data = img.base64.split(',')[1];
+            const mimeType = img.file.type || 'image/jpeg';
+            let imgSuccess = false;
+
+            for (let m = 0; m < FALLBACK_MODELS.length; m++) {
+                const model = FALLBACK_MODELS[m];
+                try {
+                    const text = await callGeminiAPI(apiKey, model, base64Data, mimeType);
+                    if (!text) throw new Error('لا يوجد نص');
+
+                    if (combinedText) {
+                        combinedText += '\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📄 ' + img.file.name + '\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
+                    }
+                    combinedText += text;
+                    imgSuccess = true;
+                    successCount++;
+                    break;
+                } catch (error) {
+                    const errMsg = error.message || '';
+                    if (errMsg.includes('API_KEY_INVALID') || errMsg.includes('API key not valid') || errMsg.includes('permission') || error.status === 401 || error.status === 403) {
+                        statusBox.className = 'paper-status error show';
+                        statusBox.innerHTML = `❌ المفتاح غلط أو منتهي — اطلب مفتاح جديد`;
+                        convertBtn.disabled = false;
+                        convertBtn.textContent = '🚀 تحويل الصور إلى نص';
+                        return;
+                    }
+                }
+            }
+            if (!imgSuccess) failCount++;
+        }
+
+        essayPaperText = combinedText.trim();
+        document.getElementById('paper-extracted-text').value = essayPaperText;
+        document.getElementById('paper-text-result').classList.add('show');
+
+        if (failCount === 0) {
+            statusBox.className = 'paper-status success show';
+            statusBox.innerHTML = `✅ تم تحويل جميع الصور (${successCount}) بنجاح! راجع النص وعدّل أي خطأ.`;
+        } else if (successCount > 0) {
+            statusBox.className = 'paper-status success show';
+            statusBox.innerHTML = `✅ تم تحويل ${successCount} صورة. ⚠️ فشل ${failCount} صورة.`;
+        } else {
+            statusBox.className = 'paper-status error show';
+            statusBox.innerHTML = `❌ فشل تحويل جميع الصور. تأكد من المفتاح والاتصال.`;
+        }
+
+        convertBtn.disabled = false;
+        convertBtn.textContent = '🚀 تحويل الصور إلى نص';
+        updateProgress();
+    }
+
+    // ============================================================
+    // إنهاء الواجب
+    // ============================================================
+    function finishEssay() {
+        essayFinished = true;
+        showResult();
+        switchMainTab('result');
+    }
+
+    function showResult() {
+        let mcqCorrect = 0;
+        let mcqAnswered = 0;
+        mcqQuestions.forEach((q, idx) => {
+            if (mcqAnswers[idx] !== null) mcqAnswered++;
+            if (mcqAnswers[idx] === q.ans) mcqCorrect++;
+        });
+
+        let essayAnswered = 0;
+        let essayText = '';
+        if (essayMode === 'electronic') {
+            essayElectronicAnswers.forEach(a => { if ((a || '').trim().length >= 5) essayAnswered++; });
+            essayText = essayElectronicAnswers.map((a, i) => `س${i+1}: ${a || 'لم يجب'}`).join('\n\n');
+        } else {
+            if (essayPaperText.trim().length >= 20) essayAnswered = essayQuestions.length;
+            essayText = essayPaperText;
+        }
+
+        const mcqPercent = Math.round((mcqCorrect / mcqQuestions.length) * 100);
+        const essayPercent = Math.round((essayAnswered / essayQuestions.length) * 100);
+        const overall = Math.round((mcqPercent + essayPercent) / 2);
+
+        document.getElementById('score-summary').innerHTML = `
+            📊 <b style="color:#fff;">النتيجة النهائية:</b> ${overall}%<br>
+            📝 الاختياري: ${mcqCorrect}/${mcqQuestions.length} (${mcqPercent}%)<br>
+            ✍️ المقالي: ${essayAnswered}/${essayQuestions.length} (${essayPercent}%)<br>
+            <span style="font-size:0.9rem;opacity:0.8;">تم الإجابة على ${mcqAnswered} من ${mcqQuestions.length} سؤال اختياري</span>
+        `;
+
+        let reportHTML = `<h3 style="color:#fff;">📋 التقرير الشامل</h3>`;
+
+        reportHTML += `<h4 style="color:var(--accent-glow);margin:15px 0 10px 0;">📝 الاختياري (${mcqQuestions.length} سؤال)</h4>`;
+        mcqQuestions.forEach((q, idx) => {
+            const num = idx + 1;
+            const userAns = mcqAnswers[idx];
+            const isCorrect = userAns === q.ans;
+            const correctText = q.opts[q.ans];
+            const userText = userAns !== null ? q.opts[userAns] : 'لم يجب';
+            reportHTML += `
+                <div class="q-item">
+                    <div class="q-num">س${num}:</div>
+                    <div>${q.q}</div>
+                    <div>📌 الصحيح: <span class="correct-ans">${correctText}</span></div>
+                    <div>👤 إجابتك: <span class="${isCorrect ? 'correct-ans' : 'wrong-ans'}">${userText}</span> ${isCorrect ? '✅' : '❌'}</div>
+                </div>
+            `;
+        });
+
+        const modeLabel = essayMode === 'electronic' ? '💻 إلكتروني' : '📷 ورقي';
+        reportHTML += `<h4 style="color:#7c6bb5;margin:20px 0 10px 0;">✍️ المقالي (${essayQuestions.length} سؤال) — ${modeLabel}</h4>`;
+
+        if (essayMode === 'electronic') {
+            essayQuestions.forEach((q, idx) => {
+                const answer = essayElectronicAnswers[idx] || 'لم يجب';
+                reportHTML += `
+                    <div class="q-item">
+                        <div class="q-num">س${idx + 1}:</div>
+                        <div>${q.q}</div>
+                        <div>👤 إجابتك: <span class="user-ans">${answer}</span></div>
+                    </div>
+                `;
+            });
+        } else {
+            reportHTML += `
+                <div class="q-item">
+                    <div class="q-num">إجابتك (من الصور):</div>
+                    <div style="white-space:pre-wrap;color:var(--warning-color);padding:10px;background:rgba(0,0,0,0.2);border-radius:8px;margin-top:8px;">${essayText.trim() || 'لم يجب'}</div>
+                </div>
+            `;
+        }
+
+        document.getElementById('report-details-container').innerHTML = reportHTML;
+        document.getElementById('cert-name').textContent = studentName || 'طالب منصة كودجي';
+        document.getElementById('cert-score').textContent = `🌟 النتيجة: ${overall}%`;
+        document.getElementById('result-container').style.display = 'block';
+
+        window._resultData = {
+            mcqCorrect, mcqAnswered, mcqTotal: mcqQuestions.length, mcqPercent,
+            essayAnswered, essayTotal: essayQuestions.length, essayPercent, overall,
+            essayText, essayMode
+        };
+    }
+
+    // ============================================================
+    // نسخ التقرير
+    // ============================================================
+    function copyReportToClipboard() {
+        const data = window._resultData || {};
+        let lines = [];
+        lines.push(`مرحباً مهندس أندرو 👋`);
+        lines.push('');
+        lines.push(`الطالب/الطالبة: ${studentName || 'طالب منصة كودجي'}`);
+        lines.push(`الدرس: الأول (الوحدة الرابعة) - أنواع الوسائط وخصائصها`);
+        lines.push(`📊 النتيجة النهائية: ${data.overall || 0}%`);
+        lines.push('');
+        lines.push(`📝 الاختياري: ${data.mcqCorrect || 0}/${data.mcqTotal || 0} (${data.mcqPercent || 0}%)`);
+        lines.push(`✍️ المقالي: ${data.essayAnswered || 0}/${data.essayTotal || 0} (${data.essayPercent || 0}%)`);
+        lines.push('');
+        lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
+        lines.push(`📝 الاختياري:`);
+        lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
+        mcqQuestions.forEach((q, idx) => {
+            const num = idx + 1;
+            const userAns = mcqAnswers[idx];
+            const isCorrect = userAns === q.ans;
+            const correctText = q.opts[q.ans];
+            const userText = userAns !== null ? q.opts[userAns] : 'لم يجب';
+            lines.push(`س${num}: ${q.q}`);
+            lines.push(`   صح: ${correctText} | إجابتي: ${userText} ${isCorrect ? '✅' : '❌'}`);
+        });
+        lines.push('');
+        lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
+        lines.push(`✍️ المقالي (${data.essayMode === 'electronic' ? 'إلكتروني' : 'ورقي'}):`);
+        lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
+        if (data.essayMode === 'electronic') {
+            essayQuestions.forEach((q, idx) => {
+                const answer = essayElectronicAnswers[idx] || 'لم يجب';
+                lines.push(`س${idx + 1}: ${q.q}`);
+                lines.push(`   إجابتي: ${answer}`);
+            });
+        } else {
+            lines.push(data.essayText || 'لم يجب');
+        }
+        lines.push('');
+        lines.push(`تم التقييم بواسطة منصة كودجي 🤖`);
+        lines.push(`📅 ${new Date().toLocaleDateString('ar-EG')}`);
+
+        const fullReport = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullReport).then(showCopySuccess).catch(() => fallbackCopy(fullReport));
+        } else {
+            fallbackCopy(fullReport);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showCopySuccess(); } catch (e) { alert('❌ فشل النسخ'); }
+        document.body.removeChild(ta);
+    }
+
+    function showCopySuccess() {
+        const el = document.getElementById('copy-success');
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 4000);
+    }
+
+    // ============================================================
+    // تحميل
+    // ============================================================
+    window.addEventListener('scroll', function() {
+        const btn = document.getElementById('scroll-top');
+        if (window.scrollY > 400) btn.style.display = 'block';
+        else btn.style.display = 'none';
+    });
+
+    window.addEventListener('DOMContentLoaded', function() {
+        loadApiKey();
+        switchMainTab('instructions');
+    });
+
+    window.switchMainTab = switchMainTab;
+    window.startMcq = startMcq;
+    window.selectMcqOption = selectMcqOption;
+    window.checkMcq = checkMcq;
+    window.navigateMcq = navigateMcq;
+    window.finishMcq = finishMcq;
+    window.selectEssayMode = selectEssayMode;
+    window.updateElectronicAnswer = updateElectronicAnswer;
+    window.savePaperExtractedText = savePaperExtractedText;
+    window.handlePaperFiles = handlePaperFiles;
+    window.removePaperImage = removePaperImage;
+    window.convertPaperImages = convertPaperImages;
+    window.finishEssay = finishEssay;
+    window.saveApiKey = saveApiKey;
+    window.clearApiKey = clearApiKey;
+    window.copyReportToClipboard = copyReportToClipboard;
+</script>
+
+</body>
+</html>
